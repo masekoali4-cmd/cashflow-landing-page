@@ -69,10 +69,10 @@ export const siteConfig: SiteConfig = {
   PAYMENT_GATEWAY_PUBLIC_KEY:
     env.VITE_PAYMENT_GATEWAY_PUBLIC_KEY || 'MERCHANT_ID_REPLACE_WITH_YOUR_ID',
 
-  // QR code asset URL for the FREE flipbook section
+  // Permanent Heyzine URL encoded into the FREE flipbook QR code
   FREE_FLIPBOOK_QR_URL:
     env.VITE_FREE_FLIPBOOK_QR_URL ||
-    'https://api.qrcode-monkey.com/tmp/7d3e00d51666a585424a1dbc085ebfa9.svg?1796655700135',
+    'https://heyzine.com/flip-book/1ce95c734c.html',
 
   // Permanent Heyzine URL for the FREE digital flipbook
   FREE_FLIPBOOK_DOWNLOAD_URL:
