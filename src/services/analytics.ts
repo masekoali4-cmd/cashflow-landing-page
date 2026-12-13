@@ -111,8 +111,8 @@ export function computeAnalyticsSummary(events: AnalyticsEventRecord[]): Analyti
 
 /**
  * Posts structured JSON payload to the Google Apps Script Web App endpoint.
- * Uses `text/plain` + `no-cors` fallback compatibility so Google Apps Script
- * receives POST bodies cleanly without CORS preflight failures.
+ * Uses `text/plain` + `no-cors` + `credentials: 'omit'` so Google Apps Script
+ * receives POST bodies cleanly without CORS preflight or multi-account cookie issues.
  */
 async function postToGoogleDriveWebhook(
   payload: Omit<AnalyticsEventRecord, 'webhookStatus'>
@@ -122,11 +122,10 @@ async function postToGoogleDriveWebhook(
   }
 
   try {
-    // Google Apps Script Web Apps do not respond to CORS preflight OPTIONS requests.
-    // Sending as text/plain with no-cors ensures reliable delivery from any origin.
     await fetch(siteConfig.GOOGLE_DRIVE_WEBHOOK_URL, {
       method: 'POST',
       mode: 'no-cors',
+      credentials: 'omit',
       headers: {
         'Content-Type': 'text/plain;charset=utf-8',
       },
